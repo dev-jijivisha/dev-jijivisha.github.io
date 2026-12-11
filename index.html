@@ -9,6 +9,10 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ashish Bhujel — 8-bit">
     <meta property="og:description" content="Ashish Bhujel — computer engineer, developer, software engineer, data enthusiast.">
+    <meta property="og:image" content="https://dev-jijivisha.github.io/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0B0C2A">
     <link rel="icon" href="astro.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,10 +29,48 @@
                 <div class="sky far"><i></i></div>
                 <div class="sky mid"><i></i></div>
                 <div class="sky near"><i></i></div>
+
+                <div class="rocks" aria-hidden="true">
+                    <span class="rock" style="--x:4%;--s:3%;--d:42s;--delay:-5s;--z:-250px"><img src="rock1.svg" alt=""></span>
+                    <span class="rock" style="--x:16%;--s:2%;--d:38s;--delay:-21s;--z:-250px"><img src="rock2.svg" alt=""></span>
+                    <span class="rock" style="--x:28%;--s:3%;--d:46s;--delay:-33s;--z:-250px"><img src="rock5.svg" alt=""></span>
+                    <span class="rock" style="--x:40%;--s:2%;--d:36s;--delay:-12s;--z:-250px"><img src="rock4.svg" alt=""></span>
+                    <span class="rock" style="--x:52%;--s:2%;--d:44s;--delay:-40s;--z:-250px"><img src="rock1.svg" alt=""></span>
+                    <span class="rock" style="--x:64%;--s:3%;--d:40s;--delay:-8s;--z:-250px"><img src="rock2.svg" alt=""></span>
+                    <span class="rock" style="--x:76%;--s:3%;--d:48s;--delay:-27s;--z:-250px"><img src="rock3.svg" alt=""></span>
+                    <span class="rock" style="--x:88%;--s:2%;--d:37s;--delay:-15s;--z:-250px"><img src="rock4.svg" alt=""></span>
+
+                    <span class="rock" style="--x:2%;--s:4%;--d:32s;--delay:-4s;--z:-150px"><img src="rock3.svg" alt=""></span>
+                    <span class="rock" style="--x:14%;--s:5%;--d:28s;--delay:-19s;--z:-150px"><img src="rock1.svg" alt=""></span>
+                    <span class="rock" style="--x:26%;--s:4%;--d:34s;--delay:-9s;--z:-150px"><img src="rock2.svg" alt=""></span>
+                    <span class="rock" style="--x:38%;--s:5%;--d:30s;--delay:-25s;--z:-150px"><img src="rock5.svg" alt=""></span>
+                    <span class="rock" style="--x:50%;--s:4%;--d:26s;--delay:-14s;--z:-150px"><img src="rock4.svg" alt=""></span>
+                    <span class="rock" style="--x:62%;--s:5%;--d:33s;--delay:-30s;--z:-150px"><img src="rock1.svg" alt=""></span>
+                    <span class="rock" style="--x:74%;--s:5%;--d:29s;--delay:-6s;--z:-150px"><img src="rock2.svg" alt=""></span>
+                    <span class="rock" style="--x:86%;--s:4%;--d:31s;--delay:-22s;--z:-150px"><img src="rock4.svg" alt=""></span>
+
+                    <span class="rock" style="--x:8%;--s:7%;--d:21s;--delay:-3s;--z:-50px"><img src="rock2.svg" alt=""></span>
+                    <span class="rock" style="--x:20%;--s:6%;--d:18s;--delay:-12s;--z:-50px"><img src="rock3.svg" alt=""></span>
+                    <span class="rock" style="--x:32%;--s:8%;--d:24s;--delay:-7s;--z:-50px"><img src="rock1.svg" alt=""></span>
+                    <span class="rock" style="--x:44%;--s:6%;--d:20s;--delay:-17s;--z:-50px"><img src="rock4.svg" alt=""></span>
+                    <span class="rock" style="--x:56%;--s:8%;--d:23s;--delay:-11s;--z:-50px"><img src="rock5.svg" alt=""></span>
+                    <span class="rock" style="--x:68%;--s:6%;--d:16s;--delay:-5s;--z:-50px"><img src="rock1.svg" alt=""></span>
+                    <span class="rock" style="--x:80%;--s:7%;--d:22s;--delay:-20s;--z:-50px"><img src="rock2.svg" alt=""></span>
+                    <span class="rock" style="--x:92%;--s:6%;--d:19s;--delay:-9s;--z:-50px"><img src="rock4.svg" alt=""></span>
+                </div>
+
                 <div class="sprite planet"><img src="planet.svg" alt="Pixel-art planet"></div>
-                <div class="sprite astro"><img src="astro.svg" alt="Pixel-art astronaut floating in space"></div>
+                <div class="sprite astro" id="astro" role="button" tabindex="0" aria-label="Level up">
+                    <div class="astro-body">
+                        <div class="astro-sheet">
+                            <img src="astro-sheet.svg" alt="Pixel-art astronaut floating in space">
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
+
+        <div class="levelup" aria-hidden="true">Level Up!<span>+1000</span></div>
     </div>
 
     <div class="frame" aria-hidden="true">
@@ -40,7 +82,7 @@
     <div class="hud">
         <h1>Ashish Bhujel</h1>
         <p class="sub">I'm <span class="auto-type"></span></p>
-        <p class="start">Press Start</p>
+        <button class="start" id="start" type="button">Press Start</button>
         <nav class="links">
             <a href="#">Work</a>
             <a href="https://github.com/dev-jijivisha">GitHub</a>
@@ -52,25 +94,85 @@
 
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
     <script>
-        new Typed(".auto-type", {
-            strings: ["Ashish Bhujel", "a Computer Engineer", "a Developer", "a Software Engineer", "a Data Enthusiast"],
-            typeSpeed: 90,
-            backSpeed: 40,
-            backDelay: 1500,
-            loop: true
-        });
-
-        // Tilt the scene with the pointer, snapped to 1deg so the pixel art stays crisp.
-        const scene = document.getElementById("scene");
-        const fine = matchMedia("(pointer: fine)").matches;
         const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const fine = matchMedia("(pointer: fine)").matches;
+        const coarse = matchMedia("(pointer: coarse)").matches;
+        const scene = document.getElementById("scene");
+
+        if (still) {
+            document.querySelector(".auto-type").textContent = "a Developer";
+        } else {
+            new Typed(".auto-type", {
+                strings: ["a Computer Engineer", "a Developer", "a Software Engineer", "a Data Enthusiast"],
+                typeSpeed: 90,
+                backSpeed: 40,
+                backDelay: 1500,
+                loop: true
+            });
+        }
+
+        const nudge = (rx, ry) => {
+            scene.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        };
+
+        const astroEl = document.getElementById("astro");
 
         if (fine && !still) {
             addEventListener("pointermove", (e) => {
-                const x = Math.round((e.clientY / innerHeight - 0.5) * 8);
-                const y = Math.round(-(e.clientX / innerWidth - 0.5) * 8);
-                scene.style.transform = `rotateX(${x}deg) rotateY(${y}deg)`;
+                nudge(
+                    Math.round((e.clientY / innerHeight - 0.5) * 8),
+                    Math.round(-(e.clientX / innerWidth - 0.5) * 8)
+                );
+                // astronaut drifts toward the cursor, snapped to whole pixels to stay crisp
+                astroEl.style.setProperty("--mx", Math.round((e.clientX / innerWidth - 0.5) * 80) + "px");
+                astroEl.style.setProperty("--my", Math.round((e.clientY / innerHeight - 0.5) * 56) + "px");
             });
+        }
+
+        const bump = () => {
+            document.body.classList.remove("bumped");
+            void document.body.offsetWidth; // restart the animation on repeated clicks
+            document.body.classList.add("bumped");
+        };
+        astroEl.addEventListener("click", bump);
+        astroEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                bump();
+            }
+        });
+        document.getElementById("start").addEventListener("click", bump);
+
+        let gyroOn = false;
+        async function enableGyro() {
+            if (gyroOn || !coarse || still) return;
+            gyroOn = true;
+            // iOS 13+ requires a user gesture; PRESS START is that gesture.
+            if (typeof DeviceOrientationEvent !== "undefined" &&
+                typeof DeviceOrientationEvent.requestPermission === "function") {
+                try {
+                    if (await DeviceOrientationEvent.requestPermission() !== "granted") return;
+                } catch {
+                    return;
+                }
+            }
+            let seen = false;
+            const timer = setTimeout(() => {
+                if (!seen) removeEventListener("deviceorientation", onGyro);
+            }, 1000);
+            function onGyro(e) {
+                if (e.beta == null || e.gamma == null) return;
+                seen = true;
+                clearTimeout(timer);
+                nudge(
+                    Math.round(Math.max(-4, Math.min(4, (e.beta - 45) / 8))),
+                    Math.round(Math.max(-4, Math.min(4, e.gamma / 8)))
+                );
+            }
+            addEventListener("deviceorientation", onGyro);
+        }
+        if (coarse && !still) {
+            document.getElementById("start").addEventListener("click", enableGyro);
         }
     </script>
 </body>
